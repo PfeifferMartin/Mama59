@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alles Liebe zum 59. Geburtstag!</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom styles for fonts and animations */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFF8F0; /* A warm, creamy background */
+            color: #4A4A4A;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Animation classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Sparkle animation */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #FFD700;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            filter: blur(2px);
+        }
+
+        /* Overlay styles */
+        .overlay-hidden{ display:none }
+        .overlay-center{ position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.65);z-index:9999 }
+    </style>
+</head>
+<body class="leading-relaxed">
+
+    <!-- Main container -->
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl relative overflow-hidden">
+        
+        <!-- Sparkles for a festive touch (hidden on very small screens) -->
+        <div class="sparkle hidden sm:block" style="top: 5%; left: 10%; animation-delay: 0s;"></div>
+        <div class="sparkle hidden sm:block" style="top: 20%; left: 80%; animation-delay: 0.5s;"></div>
+        <div class="sparkle hidden sm:block" style="top: 50%; left: 20%; animation-delay: 1s;"></div>
+        <div class="sparkle hidden sm:block" style="top: 85%; left: 90%; animation-delay: 1.5s;"></div>
+        <div class="sparkle hidden sm:block" style="top: 95%; left: 15%; animation-delay: 0.2s;"></div>
+
+
+        <!-- Header Section -->
+        <header class="text-center my-8 md:my-20 reveal visible">
+            <h1 class="text-4xl md:text-6xl lg:text-8xl font-bold text-pink-500">Alles Liebe</h1>
+            <h2 class="text-2xl md:text-4xl lg:text-6xl text-gray-700 mt-2">zum 59. Geburtstag, liebe Mama!</h2>
+            <p class="mt-4 text-base md:text-lg max-w-2xl mx-auto">
+                Zu deinem Geburtstag wollen wir dir eine Freude machen und mit dir einen unvergesslichen Tag erleben. Also pack deine Tasche, es geht auf einen kleinen Ausflug nach München!
+            </p>
+            <div class="mt-8">
+                <!-- Simple reveal button (replaces envelope interaction) -->
+                <div class="mt-4 flex justify-center">
+                    <button id="revealBtn" class="w-full sm:w-auto max-w-xs px-4 py-3 sm:px-6 sm:py-3 md:px-8 md:py-4 bg-pink-500 text-white rounded-lg shadow hover:bg-pink-600 focus:outline-none focus:ring-2 focus:ring-pink-300">Geschenk öffnen</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content - The Trip -->
+        <main>
+            <!-- Stop 1: Bavaria Filmstadt -->
+            <section class="mb-12 md:mb-16 flex flex-col md:flex-row items-center bg-white rounded-2xl shadow-lg overflow-hidden reveal">
+                <img src="https://placehold.co/600x400/fca5a5/444444?text=Bavaria+Filmstadt" alt="Bavaria Filmstadt" class="w-full md:w-2/5 h-48 md:h-64 object-cover">
+                <div class="p-8 md:p-12 md:w-3/5">
+                    <h3 class="text-4xl text-rose-500 mb-4">Station 1: Ab zum Filmset!</h3>
+                    <p class="text-base">
+                        Zuerst schauen wir uns in der <strong>Bavaria Filmstadt</strong> an, wie Filme und Serien gemacht werden. Wir können durch die Kulissen laufen und sehen, wie die Film-Tricks funktionieren. Das wird bestimmt super spannend!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Stop 2: Tierpark Hellabrunn -->
+            <section class="mb-12 md:mb-16 flex flex-col md:flex-row-reverse items-center bg-white rounded-2xl shadow-lg overflow-hidden reveal">
+                <img src="https://placehold.co/600x400/86efac/444444?text=Tierpark+Hellabrunn" alt="Tierpark Hellabrunn" class="w-full md:w-2/5 h-48 md:h-64 object-cover">
+                <div class="p-8 md:p-12 md:w-3/5">
+                    <h3 class="text-4xl text-green-500 mb-4">Station 2: Tierische Freunde</h3>
+                    <p class="text-base">
+                        Und weil du Tiere so gerne magst, geht es danach in den <strong>Tierpark Hellabrunn</strong>. Dort können wir ganz gemütlich spazieren gehen und uns all die verschiedenen Tiere aus der Nähe ansehen. Das wird ein richtig schöner und entspannter Tag.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Stop 3: Optional Overnight Stay -->
+            <section class="mb-12 md:mb-16 flex flex-col md:flex-row items-center bg-white rounded-2xl shadow-lg overflow-hidden reveal">
+                <img src="https://placehold.co/600x400/93c5fd/444444?text=Gemütliches+Apartment" alt="Gemütliches Apartment" class="w-full md:w-2/5 h-48 md:h-64 object-cover">
+                <div class="p-8 md:p-12 md:w-3/5">
+                    <h3 class="text-4xl text-blue-500 mb-4">Und wenn du magst...</h3>
+                    <p class="text-base">
+                        Damit alles ganz entspannt ist, können wir auch über Nacht bleiben. Wir haben ein <strong>gemütliches Apartment für uns alle</strong> gefunden. Dann haben wir keinen Stress und können den Ausflug auf zwei Tage verteilen. Du entscheidest!
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center my-8 md:my-20">
+            <h2 class="text-2xl md:text-4xl lg:text-5xl text-gray-700">Wir haben dich lieb!</h2>
+            <p class="mt-4 text-base md:text-lg">Wir freuen uns schon riesig auf den Ausflug mit dir.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // select header and the three main sections
+            const header = document.querySelector('header.reveal');
+            const mainSections = Array.from(document.querySelectorAll('main section.reveal'));
+
+            // prepare staggered transition delays for smooth fade-in
+            mainSections.forEach((el, i) => el.style.transitionDelay = `${i * 450}ms`);
+
+            // Button interaction to reveal content
+            const revealBtn = document.getElementById('revealBtn');
+            if(revealBtn){
+                revealBtn.addEventListener('click', ()=>{
+                    // small UI feedback
+                    revealBtn.disabled = true;
+                    revealBtn.textContent = 'Viel Spaß!';
+
+                    // reveal content
+                    if (header) header.classList.add('visible');
+                    mainSections.forEach((el,i)=> setTimeout(()=> el.classList.add('visible'), i*450 + 150));
+
+                    // confetti
+                    if(typeof launchConfetti === 'function') launchConfetti(60);
+                });
+            }
+        });
+
+        // confetti helper (kept simple)
+        function launchConfetti(amount){
+            for(let i=0;i<amount;i++){
+                const c=document.createElement('div');
+                c.style.position='fixed';
+                c.style.left=Math.random()*100+'%';
+                c.style.top=Math.random()*-20+'%';
+                c.style.width='10px';
+                c.style.height='14px';
+                c.style.background=['#ff7aa2','#ffd57a','#9be7ff','#b8ffa8','#f6b7ff'][Math.floor(Math.random()*5)];
+                c.style.opacity='0.95';
+                c.style.transform=`rotate(${Math.random()*360}deg)`;
+                c.style.borderRadius='2px';
+                c.style.zIndex='9999';
+                document.body.appendChild(c);
+                requestAnimationFrame(()=>{
+                    c.style.transition='transform 1.6s linear, top 1.6s linear, opacity 1.6s';
+                    c.style.top=(80+Math.random()*40)+'%';
+                    c.style.transform=`translateY(0) rotate(${Math.random()*720}deg)`;
+                    c.style.opacity='0';
+                });
+                setTimeout(()=>c.remove(),2200+Math.random()*600);
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+

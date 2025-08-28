@@ -1,0 +1,66 @@
+:root{
+  --bg:#0f1724;
+  --card:#ffffff;
+  --accent:#ff7aa2;
+  --muted:#94a3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%}
+body{
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg,#071226 0%, var(--bg) 60%);
+  color:var(--card);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:2rem;
+}
+/* legacy styles removed — Tailwind handles the layout now */
+
+/* Modal for images */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,7,15,0.7);display:flex;align-items:center;justify-content:center;z-index:10000;opacity:0;pointer-events:none;transition:opacity .18s}
+.modal-overlay.show{opacity:1;pointer-events:auto}
+.modal-img{max-width:92%;max-height:86%;border-radius:8px;box-shadow:0 10px 40px rgba(2,6,23,0.7)}
+
+@media (max-width:800px){
+  .details{grid-template-columns:1fr;}
+  .thumb{max-width:30vw}
+}
+
+/* Responsive improvements added to make the UI mobile-friendly without changing structure */
+@media (max-width:1024px){
+  body{padding:1.25rem}
+  .modal-img{max-width:95%;max-height:80%}
+}
+
+@media (max-width:768px){
+  /* Scale down global container spacing that Tailwind applies in HTML */
+  .container{padding-left:0.75rem;padding-right:0.75rem}
+
+  /* Improve readable font sizes on small screens */
+  h1{font-size:2.25rem}
+  h2{font-size:1.25rem}
+  h3{font-size:1.125rem}
+
+  /* Sections stack and images get a more constrained height */
+  section{border-radius:14px}
+  section img{height:180px;object-position:center}
+
+  /* Buttons full-width for easy tapping */
+  #revealBtn{width:100%;padding:0.9rem 1rem;border-radius:12px}
+
+  /* Reduce sparkle size and hide most to avoid clutter and layout shift */
+  .sparkle{width:7px;height:7px;filter:blur(1.2px)}
+  .sparkle.hidden{display:none}
+}
+
+@media (max-width:420px){
+  /* Very small screens: simplify further */
+  body{padding:0.75rem}
+  h1{font-size:1.75rem}
+  h2{font-size:1rem}
+  h3{font-size:1rem}
+  section img{height:140px}
+  .sparkle{display:none}
+}
+
+
